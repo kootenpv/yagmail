@@ -22,7 +22,7 @@ def resolve_addresses(
     if to is not None:
         make_addr_alias_target(to, addresses, "To")
     elif cc is not None and bcc is not None:
-        make_addr_alias_target([user, useralias], addresses, "To")
+        make_addr_alias_target({user: useralias}, addresses, "To")
     else:
         addresses["recipients"].append(user)
     if cc is not None:

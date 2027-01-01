@@ -175,6 +175,7 @@ def prepare_contents(
                 if not hasattr(content, "name"):
                     # If the IO object has no name attribute, give it one.
                     setattr(content, "name", f"attachment_{unnamed_attachment_id}")
+                    unnamed_attachment_id += 1
 
             content_object = get_mime_object(is_marked_up, content, encoding)
             if content_object["main_type"] == "image":
